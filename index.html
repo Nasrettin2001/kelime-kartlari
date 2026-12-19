@@ -66,7 +66,7 @@ nav.tabs .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4p
 .sec .head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sec .w{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .sec .expl{margin:6px 0 0} .sec .ex{margin:6px 0 0;color:var(--muted);font-style:italic}
-.say{border:1px solid var(--line);background:transparent;border-radius:10px;width:34px;height:34px;font-size:15px;line-height:1;padding:0}
+.say{border:1px solid var(--line);background:transparent;border-radius:10px;min-width:40px;height:40px;font-size:14px;font-weight:700;line-height:1;padding:0 10px;white-space:nowrap}
 .progress{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 0 14px}
 .progress i{display:block;height:100%;background:var(--accent);transition:width .25s}
 .actions{margin-top:14px}
@@ -89,7 +89,13 @@ label.l{display:block;font-weight:600;margin:0 0 8px}
 .empty h2{margin:0 0 8px;font-size:22px}
 .w5{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px;margin-bottom:8px}
 .w5 .tx{flex:1;min-width:0} .w5 .a{font-weight:700} .w5 .b{color:var(--muted);font-size:14px}
-.w5 button{border:1px solid var(--line);background:transparent;border-radius:12px;min-width:44px;height:44px;font-size:17px;padding:0}
+.w5 button{border:1px solid var(--line);background:transparent;border-radius:12px;min-width:42px;height:44px;font-size:14px;font-weight:700;padding:0 4px;white-space:nowrap}
+.w5{gap:6px}
+.w5.added{background:var(--en-bg);border-color:var(--en)}
+.w5 button.on{background:var(--en);border-color:var(--en);color:var(--surface)}
+select.field{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.item.off{opacity:.6}
+.wide{margin-top:10px}
 .w5 button[aria-pressed=true]{background:var(--good);border-color:var(--good);color:#fff}
 .cat{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:18px 2px 8px}
 .opt{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font-size:14px;color:var(--muted)}
@@ -133,6 +139,14 @@ label.l{display:block;font-weight:600;margin:0 0 8px}
     <datalist id="models"><option value="openai/gpt-oss-20b"><option value="openai/gpt-oss-120b"></datalist>
     <p class="hint">gpt-oss-20b ucuz olanıdır. Çeviride hata görürsen gpt-oss-120b dene.</p>
     <button class="btn block" type="button" id="save-settings">Kaydet</button>
+    <h2 style="font-size:17px;margin:28px 0 8px">Sesler</h2>
+    <label class="l" for="voice-de">Almanca ses</label>
+    <select id="voice-de" class="field"></select>
+    <button class="btn ghost block wide" type="button" id="test-de">🔊 Almancayı dene</button>
+    <label class="l" for="voice-en" style="margin-top:14px">İngilizce ses</label>
+    <select id="voice-en" class="field"></select>
+    <button class="btn ghost block wide" type="button" id="test-en">🔊 İngilizceyi dene</button>
+
     <h2 style="font-size:17px;margin:28px 0 8px">Yedek</h2>
     <p class="hint">Kartlar bu cihazda saklanır. Ara sıra yedek al.</p>
     <div class="row2"><button class="btn ghost" type="button" id="export">Yedek indir</button><button class="btn ghost" type="button" id="import">Yedek yükle</button></div>
@@ -190,20 +204,48 @@ function disp(c, lang){
   return x.word || '';
 }
 function frontLang(c){ return S.front === 'orig' ? c.lang : S.front; }
-function isDue(c){ return (c.due || 0) <= Date.now(); }
+function isDue(c){ return !c.archived && (c.due || 0) <= Date.now(); }
 function dueCards(){ return S.cards.filter(isDue); }
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 let toastTimer;
 function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3200); }
+const voiceId = v => v.voiceURI || v.name;
+function voiceScore(v){
+  const n = (v.name + ' ' + v.voiceURI).toLowerCase(); let p = 0;
+  if (/natural|neural/.test(n)) p += 40;
+  if (/premium/.test(n)) p += 30;
+  if (/enhanced|erweitert/.test(n)) p += 25;
+  if (/google/.test(n)) p += 20;
+  if (/\b(anna|samantha|markus|petra|daniel|karen|ava)\b/.test(n)) p += 10;
+  if (/compact/.test(n)) p -= 10;
+  // robotik veya şaka sesleri en sona
+  if (/eloquence|espeak|\b(albert|bahh|bells|boing|bubbles|cellos|jester|organ|trinoids|whisper|zarvox|superstar|wobble|grandma|grandpa|rocko|shelley|sandy|flo|eddy|reed|fred|junior|ralph|kathy)\b/.test(n)) p -= 60;
+  if (v.lang.replace('_', '-') === SPEECH_LANG(v)) p += 5;
+  return p;
+}
+const SPEECH_LANG = v => v.lang.toLowerCase().startsWith('de') ? 'de-DE' : 'en-US';
+function voicesFor(lang){
+  try { return speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(lang)).sort((a, b) => voiceScore(b) - voiceScore(a)); }
+  catch (e) { return []; }
+}
 function deviceSay(text, lang){
   try {
-    const voices = speechSynthesis.getVoices();
-    const voice = voices.find(v => v.lang.toLowerCase().startsWith(lang));
-    if (voices.length && !voice){ toast('Bu cihazda ' + LANG_NAME[lang] + ' sesi yüklü değil.'); return; }
-    const u = new SpeechSynthesisUtterance(text); u.lang = SPEECH[lang]; u.rate = .9;
+    const all = speechSynthesis.getVoices(), list = voicesFor(lang);
+    if (all.length && !list.length){ toast('Bu cihazda ' + LANG_NAME[lang] + ' sesi yüklü değil.'); return; }
+    const voice = list.find(v => voiceId(v) === setting('kk-voice-' + lang)) || list[0];
+    const u = new SpeechSynthesisUtterance(text); u.lang = voice ? voice.lang : SPEECH[lang]; u.rate = .9;
     if (voice) u.voice = voice;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   } catch (e) { toast('Bu cihazda sesli okuma kullanılamıyor.'); }
+}
+function renderVoices(){
+  for (const lang of ['en', 'de']){
+    const sel = $('voice-' + lang), list = voicesFor(lang);
+    sel.replaceChildren(h('option', {value: ''}, list.length ? 'Otomatik (' + list[0].name + ')' : 'Ses bulunamadı'),
+      ...list.map(v => h('option', {value: voiceId(v)}, v.name + ' · ' + v.lang)));
+    sel.value = setting('kk-voice-' + lang);
+    if (sel.selectedIndex < 0) sel.value = '';
+  }
 }
 const say = deviceSay;
 let canSpeak = (() => { try { return 'speechSynthesis' in window; } catch (e) { return false; } })();
@@ -331,7 +373,7 @@ function section(c, lang){
   const head = h('div', {class: 'head'},
     h('span', {class: 'lang ' + lang}, lang.toUpperCase()),
     h('span', {class: 'w'}, disp(c, lang)),
-    canSpeak && lang !== 'tr' ? h('button', {class: 'say', type: 'button', 'aria-label': 'Sesli oku', onclick: ev => { ev.stopPropagation(); say(disp(c, lang), lang); }}, '🔊') : null);
+    canSpeak && lang !== 'tr' ? h('button', {class: 'say', type: 'button', 'aria-label': 'Sesli oku', onclick: ev => { ev.stopPropagation(); say(disp(c, lang), lang); }}, '🔊 ' + lang.toUpperCase()) : null);
   return h('div', {class: 'sec'},
     head,
     lang === 'de' && x.plural ? h('div', {class: 'meta'}, 'Çoğul: die ' + x.plural) : null,
@@ -351,7 +393,7 @@ function buildQueue(){
 function currentCard(){
   while (S.queue && S.idx < S.queue.length){
     const c = S.cards.find(x => x.id === S.queue[S.idx]);
-    if (c) return c;
+    if (c && !c.archived) return c;
     S.idx++;
   }
   return null;
@@ -363,6 +405,12 @@ function rate(good){
   Promise.resolve(backend.patch(c.id, {box, due, seen: (c.seen || 0) + 1})).catch(() => toast('Kaydedilemedi, bağlantını kontrol et.'));
   if (!good) S.queue.push(c.id);
   S.idx++; S.flipped = false; renderStudy();
+}
+function setArchived(id, archived){
+  Promise.resolve(backend.patch(id, archived ? {archived} : {archived, due: Date.now()})).then(() => {
+    if (!archived) S.queue = null;
+    renderAll(); toast(archived ? 'Çalışmadan çıkarıldı. Kartlarım\'dan geri alabilirsin.' : 'Kart çalışmaya geri alındı.');
+  }).catch(() => toast('Kaydedilemedi.'));
 }
 function flip(){ S.flipped = !S.flipped; renderStudy(); }
 
@@ -383,13 +431,13 @@ function renderStudy(){
   if (!S.queue) buildQueue();
   const c = currentCard();
   if (!c){
-    const later = S.cards.length - dueCards().length;
+    const later = S.cards.filter(x => !x.archived).length - dueCards().length;
     root.append(h('div', {class: 'empty'},
       h('h2', null, 'Şimdilik bu kadar 🎉'),
       h('p', {class: 'muted'}, later > 0 ? later + ' kart ilerideki günlere planlandı.' : 'Tekrar edilecek kart kalmadı.'),
       h('div', {class: 'row2'},
         h('button', {class: 'btn ghost', type: 'button', onclick: () => go('ekle')}, 'Kelime ekle'),
-        h('button', {class: 'btn', type: 'button', onclick: () => { S.queue = shuffle(S.cards.map(x => x.id)); S.idx = 0; S.flipped = false; renderStudy(); }}, 'Hepsini çalış'))));
+        h('button', {class: 'btn', type: 'button', onclick: () => { S.queue = shuffle(S.cards.filter(x => !x.archived).map(x => x.id)); S.idx = 0; S.flipped = false; renderStudy(); }}, 'Hepsini çalış'))));
     return;
   }
   const total = S.queue.length;
@@ -401,7 +449,7 @@ function renderStudy(){
         h('span', {class: 'lang ' + fl}, LANG_NAME[fl]),
         h('div', {class: 'word'}, disp(c, fl)),
         h('div', {class: 'meta'}, metaLine(c)),
-        canSpeak && fl !== 'tr' ? h('button', {class: 'say', type: 'button', 'aria-label': 'Sesli oku', onclick: ev => { ev.stopPropagation(); say(disp(c, fl), fl); }}, '🔊') : null,
+        canSpeak && fl !== 'tr' ? h('button', {class: 'say', type: 'button', 'aria-label': 'Sesli oku', onclick: ev => { ev.stopPropagation(); say(disp(c, fl), fl); }}, '🔊 Dinle') : null,
         h('div', {class: 'meta', style: 'margin-top:14px'}, 'Çevirmek için dokun')),
       h('div', {class: 'actions'}, h('button', {class: 'btn block', type: 'button', onclick: flip}, 'Cevabı göster')));
   } else {
@@ -409,7 +457,8 @@ function renderStudy(){
       h('div', {class: 'card back'}, ...sections(c, fl)),
       h('div', {class: 'actions row2'},
         h('button', {class: 'btn bad', type: 'button', onclick: () => rate(false)}, 'Bilmiyordum'),
-        h('button', {class: 'btn good', type: 'button', onclick: () => rate(true)}, 'Biliyordum')));
+        h('button', {class: 'btn good', type: 'button', onclick: () => rate(true)}, 'Biliyordum')),
+      h('button', {class: 'btn ghost block wide', type: 'button', onclick: () => { S.flipped = false; S.idx++; setArchived(c.id, true); }}, 'Öğrendim, çalışmadan çıkar'));
   }
 }
 
@@ -424,13 +473,14 @@ function renderList(){
   for (const c of items){
     const open = S.open === c.id;
     const others = ['en', 'de', 'tr'].filter(l => l !== c.lang).map(l => disp(c, l)).join(' · ');
-    root.append(h('div', {class: 'item'},
+    root.append(h('div', {class: c.archived ? 'item off' : 'item'},
       h('button', {class: 'sum', type: 'button', 'aria-expanded': String(open), onclick: () => { S.open = open ? null : c.id; S.confirmDel = null; renderList(); }},
         h('div', {class: 't'}, h('span', {class: 'lang ' + c.lang}, c.lang.toUpperCase()), ' ', disp(c, c.lang)),
-        h('div', {class: 's'}, others)),
+        h('div', {class: 's'}, others + (c.archived ? ' · çalışmadan çıkarıldı' : ''))),
       open ? h('div', {class: 'detail'},
         ...sections(c, c.lang),
         h('div', {class: 'meta'}, [metaLine(c), 'Kutu ' + ((c.box || 0) + 1) + '/' + DAYS.length].filter(Boolean).join(' · ')),
+        h('button', {class: 'btn ghost block wide', type: 'button', onclick: () => setArchived(c.id, !c.archived)}, c.archived ? 'Çalışmaya geri al' : 'Öğrendim, çalışmadan çıkar'),
         h('button', {class: 'btn ghost del', type: 'button', onclick: async () => {
           if (S.confirmDel !== c.id){ S.confirmDel = c.id; renderList(); return; }
           S.confirmDel = null; S.open = null;
@@ -446,6 +496,7 @@ function showView(v){
   S.view = v;
   for (const k of VIEWS) $('v-' + k).hidden = k !== v;
   if (v === 'top500' && !W.loaded && !W.err) load500();
+  if (v === 'ayarlar' && $('voice-de')) renderVoices();
   document.querySelectorAll('nav.tabs button').forEach(b => b.toggleAttribute('aria-current', false) || (b.dataset.view === v && b.setAttribute('aria-current', 'page')));
   window.scrollTo(0, 0);
 }
@@ -484,7 +535,7 @@ function toggleKnown(i){
   if (S.known.has(i)) S.known.delete(i); else S.known.add(i);
   saveKnown(); render500();
 }
-function addToCards(w){
+function addToCards(w, auto){
   if (!backend){ toast('Kayıt henüz hazır değil.'); return; }
   const m = w.de.match(/^(der|die|das)\s+(.+)$/);
   const card = {
@@ -495,8 +546,8 @@ function addToCards(w){
     tr: {word: w.tr, explanation: '', example: ''},
     box: 0, due: Date.now(), seen: 0, created: Date.now()
   };
-  if (isDuplicate(card)){ toast('Bu kelime zaten kartlarında.'); return; }
-  Promise.resolve(backend.save(card)).then(() => { S.queue = null; toast('Kartlarına eklendi.'); }).catch(() => toast('Eklenemedi.'));
+  if (isDuplicate(card)){ if (!auto) toast('Bu kelime zaten kartlarında.'); return; }
+  Promise.resolve(backend.save(card)).then(() => { S.queue = null; renderStudy(); toast('Kartlarına eklendi.'); }).catch(() => toast('Eklenemedi.'));
 }
 function render500(){
   const head = $('t5-head'), body = $('t5-body'), q = $('q5');
@@ -516,15 +567,18 @@ function render500(){
   if (W.mode === 'study') return study500(body);
   const needle = W.q.trim().toLowerCase();
   let cat = null, shown = 0;
+  const key = (en, de) => (en + '|' + de).toLowerCase();
+  const added = new Set(S.cards.map(c => key(c.en.word, c.de.word)));
   for (const w of W.items){
     if (needle && ![w.en, w.de, w.tr].some(x => x.toLowerCase().includes(needle))) continue;
     if (w.cat !== cat){ cat = w.cat; body.append(h('div', {class: 'cat'}, cat)); }
     const isK = S.known.has(w.i); shown++;
-    body.append(h('div', {class: 'w5'},
+    const isA = added.has(key(w.en, w.de.replace(/^(der|die|das)\s+/, '')));
+    body.append(h('div', {class: isA ? 'w5 added' : 'w5'},
       h('div', {class: 'tx'}, h('div', {class: 'a'}, w.en), h('div', {class: 'b'}, w.de + ' · ' + w.tr)),
-      canSpeak ? h('button', {type: 'button', 'aria-label': 'İngilizce oku', title: 'İngilizce', onclick: () => say(w.en, 'en')}, '🔊') : null,
-      canSpeak ? h('button', {type: 'button', 'aria-label': 'Almanca oku', title: 'Almanca', style: 'font-size:12px;font-weight:700', onclick: () => say(w.de, 'de')}, 'DE') : null,
-      h('button', {type: 'button', 'aria-label': 'Kartlarıma ekle', title: 'Kartlarıma ekle', onclick: () => addToCards(w)}, '+'),
+      canSpeak ? h('button', {type: 'button', 'aria-label': 'İngilizce oku', title: 'İngilizce', onclick: () => say(w.en, 'en')}, '🔊EN') : null,
+      canSpeak ? h('button', {type: 'button', 'aria-label': 'Almanca oku', title: 'Almanca', onclick: () => say(w.de, 'de')}, '🔊DE') : null,
+      h('button', {type: 'button', class: isA ? 'on' : '', 'aria-label': isA ? 'Kartlarında' : 'Kartlarıma ekle', onclick: () => addToCards(w)}, isA ? '★' : '+'),
       h('button', {type: 'button', 'aria-label': 'Biliyorum', title: 'Biliyorum', 'aria-pressed': String(isK), onclick: () => toggleKnown(w.i)}, '✓')));
   }
   if (!shown) body.append(h('p', {class: 'muted center'}, 'Eşleşen kelime yok.'));
@@ -540,7 +594,7 @@ function study500(body){
       h('button', {class: 'btn', type: 'button', onclick: () => { W.queue = null; render500(); }}, 'Yeni tur')));
     return;
   }
-  const text = l => w[l], speak = l => canSpeak ? h('button', {class: 'say', type: 'button', 'aria-label': 'Sesli oku', onclick: ev => { ev.stopPropagation(); say(w[l], l); }}, '🔊') : null;
+  const text = l => w[l], speak = l => canSpeak ? h('button', {class: 'say', type: 'button', 'aria-label': 'Sesli oku', onclick: ev => { ev.stopPropagation(); say(w[l], l); }}, '🔊 ' + l.toUpperCase()) : null;
   body.append(h('div', {class: 'progress'}, h('i', {style: 'width:' + Math.round(W.idx / W.queue.length * 100) + '%'})));
   const flipIt = () => { W.flipped = !W.flipped; render500(); };
   if (!W.flipped){
@@ -553,6 +607,7 @@ function study500(body){
     const next = good => {
       if (good){ S.known.add(w.i); saveKnown(); } else W.queue.push(w.i);
       W.idx++; W.flipped = false; render500();
+      if (!good) addToCards(w, true);
     };
     body.append(
       h('div', {class: 'card back'}, ...['en', 'de', 'tr'].map(l => h('div', {class: 'sec'},
@@ -569,6 +624,12 @@ $('add-btn').addEventListener('click', addWords);
 $('q').addEventListener('input', e => { S.query = e.target.value; renderList(); });
 $('q5').addEventListener('input', e => { W.q = e.target.value; render500(); });
 $('gear').addEventListener('click', () => go('ayarlar'));
+for (const lang of ['en', 'de']){
+  $('voice-' + lang).addEventListener('change', e => { try { localStorage.setItem('kk-voice-' + lang, e.target.value); } catch (x) {} });
+  $('test-' + lang).addEventListener('click', () => say(lang === 'de' ? 'Guten Morgen, wie geht es dir?' : 'Good morning, how are you?', lang));
+}
+try { speechSynthesis.addEventListener('voiceschanged', renderVoices); } catch (e) {}
+renderVoices();
 $('key').value = setting('kk-key');
 $('model').value = setting('kk-model') || DEFAULT_MODEL;
 $('save-settings').addEventListener('click', () => {
