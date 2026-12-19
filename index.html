@@ -190,6 +190,8 @@ nav.tabs .badge{background:#ff4d6d;color:#fff}
     <p class="hint">Yeni kelime önce 1 ve 10 dakika sonra tekrar sorulur, sonra aralık günlere yayılır (yaklaşık 1 → 3 → 8 → 20 → 50 gün). Bilemezsen başa yaklaşır. <b>Öğrenildi</b> sayılması için en az 4 ayrı günde doğru bilmen ve aralığın 21 güne ulaşması gerekir.</p>
 
     <h2 style="font-size:17px;margin:28px 0 8px">Sesler</h2>
+    <label class="l" for="rate">Okuma hızı</label>
+    <select id="rate" class="field" style="margin-bottom:14px"><option value="0.8">Yavaş</option><option value="1">Normal</option><option value="1.15">Hızlı</option></select>
     <label class="l" for="voice-de">Almanca ses</label>
     <select id="voice-de" class="field"></select>
     <button class="btn ghost block wide" type="button" id="test-de">🔊 Almancayı dene</button>
@@ -269,7 +271,7 @@ function voiceScore(v){
   if (/\b(anna|samantha|markus|petra|daniel|karen|ava)\b/.test(n)) p += 10;
   if (/compact/.test(n)) p -= 10;
   // robotik veya şaka sesleri en sona
-  if (/eloquence|espeak|\b(albert|bahh|bells|boing|bubbles|cellos|jester|organ|trinoids|whisper|zarvox|superstar|wobble|grandma|grandpa|rocko|shelley|sandy|flo|eddy|reed|fred|junior|ralph|kathy)\b/.test(n)) p -= 60;
+  if (/eloquence|espeak|\b(albert|bahh|bells|boing|bubbles|cellos|jester|organ|trinoids|whisper|zarvox|superstar|wobble|grandma|grandpa|rocko|shelley|sandy|flo|eddy|reed|fred|junior|ralph|kathy|deranged|hysterical)\b|good news|bad news|pipe organ/.test(n)) p -= 60;
   if (v.lang.replace('_', '-') === SPEECH_LANG(v)) p += 5;
   return p;
 }
@@ -283,7 +285,7 @@ function deviceSay(text, lang){
     const all = speechSynthesis.getVoices(), list = voicesFor(lang);
     if (all.length && !list.length){ toast('Bu cihazda ' + LANG_NAME[lang] + ' sesi yüklü değil.'); return; }
     const voice = list.find(v => voiceId(v) === setting('kk-voice-' + lang)) || list[0];
-    const u = new SpeechSynthesisUtterance(text); u.lang = voice ? voice.lang : SPEECH[lang]; u.rate = .9;
+    const u = new SpeechSynthesisUtterance(/[.!?]$/.test(text) ? text : text + '.'); u.lang = voice ? voice.lang : SPEECH[lang]; u.rate = parseFloat(setting('kk-rate')) || 1;
     if (voice) u.voice = voice;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   } catch (e) { toast('Bu cihazda sesli okuma kullanılamıyor.'); }
@@ -754,6 +756,8 @@ for (const lang of ['en', 'de']){
   $('voice-' + lang).addEventListener('change', e => { try { localStorage.setItem('kk-voice-' + lang, e.target.value); } catch (x) {} });
   $('test-' + lang).addEventListener('click', () => say(lang === 'de' ? 'Guten Morgen, wie geht es dir?' : 'Good morning, how are you?', lang));
 }
+$('rate').value = setting('kk-rate') || '1';
+$('rate').addEventListener('change', e => { try { localStorage.setItem('kk-rate', e.target.value); } catch (x) {} });
 try { speechSynthesis.addEventListener('voiceschanged', renderVoices); } catch (e) {}
 renderVoices();
 $('newday').value = newPerDay(); $('auto500').checked = auto500(); $('hidel').checked = hideLearned();
