@@ -1,0 +1,512 @@
+# Temel sözcükler ve selamlaşma
+I|ich|ben
+you|du|sen
+he|er|o (erkek)
+she|sie|o (kadın)
+it|es|o (nesne)
+we|wir|biz
+they|sie|onlar
+this|dieses|bu
+that|das|şu, o
+here|hier|burada
+there|dort|orada
+who|wer|kim
+what|was|ne
+where|wo|nerede
+when|wann|ne zaman
+why|warum|neden
+how|wie|nasıl
+which|welche|hangi
+and|und|ve
+but|aber|ama
+or|oder|veya
+because|weil|çünkü
+if|wenn|eğer
+not|nicht|değil
+yes|ja|evet
+no|nein|hayır
+please|bitte|lütfen
+thank you|danke|teşekkürler
+hello|hallo|merhaba
+goodbye|tschüss|hoşça kal
+sorry|Entschuldigung|özür dilerim
+# Fiiller
+to be|sein|olmak
+to have|haben|sahip olmak
+to do|tun|yapmak (etmek)
+to make|machen|yapmak
+to go|gehen|gitmek
+to come|kommen|gelmek
+to see|sehen|görmek
+to look|schauen|bakmak
+to hear|hören|duymak
+to listen|zuhören|dinlemek
+to say|sagen|söylemek
+to speak|sprechen|konuşmak
+to tell|erzählen|anlatmak
+to ask|fragen|sormak
+to answer|antworten|cevap vermek
+to know|wissen|bilmek
+to think|denken|düşünmek
+to believe|glauben|inanmak
+to understand|verstehen|anlamak
+to learn|lernen|öğrenmek
+to teach|lehren|öğretmek
+to read|lesen|okumak
+to write|schreiben|yazmak
+to want|wollen|istemek
+to need|brauchen|ihtiyaç duymak
+to like|mögen|sevmek, hoşlanmak
+to love|lieben|aşık olmak, sevmek
+to give|geben|vermek
+to take|nehmen|almak
+to get|bekommen|elde etmek
+to bring|bringen|getirmek
+to put|legen|koymak
+to find|finden|bulmak
+to lose|verlieren|kaybetmek
+to keep|behalten|saklamak
+to hold|halten|tutmak
+to open|öffnen|açmak
+to close|schließen|kapatmak
+to start|beginnen|başlamak
+to stop|aufhören|durmak, bırakmak
+to finish|beenden|bitirmek
+to wait|warten|beklemek
+to stay|bleiben|kalmak
+to live|leben|yaşamak
+to die|sterben|ölmek
+to eat|essen|yemek
+to drink|trinken|içmek
+to cook|kochen|pişirmek
+to sleep|schlafen|uyumak
+to wake up|aufwachen|uyanmak
+to sit|sitzen|oturmak
+to stand|stehen|ayakta durmak
+to walk|laufen|yürümek
+to run|rennen|koşmak
+to drive|fahren|sürmek, gitmek (araçla)
+to fly|fliegen|uçmak
+to travel|reisen|seyahat etmek
+to arrive|ankommen|varmak
+to leave|verlassen|ayrılmak
+to return|zurückkehren|geri dönmek
+to buy|kaufen|satın almak
+to sell|verkaufen|satmak
+to pay|bezahlen|ödemek
+to cost|kosten|mal olmak
+to work|arbeiten|çalışmak
+to play|spielen|oynamak
+to help|helfen|yardım etmek
+to try|versuchen|denemek
+to use|benutzen|kullanmak
+to call|anrufen|aramak
+to meet|treffen|buluşmak
+to send|schicken|göndermek
+to change|ändern|değiştirmek
+to move|bewegen|hareket ettirmek
+to turn|drehen|çevirmek
+to show|zeigen|göstermek
+to watch|ansehen|izlemek
+to wear|tragen|giymek, taşımak
+to wash|waschen|yıkamak
+to clean|putzen|temizlemek
+to build|bauen|inşa etmek
+to break|brechen|kırmak
+to cut|schneiden|kesmek
+to fall|fallen|düşmek
+to grow|wachsen|büyümek
+to win|gewinnen|kazanmak
+to forget|vergessen|unutmak
+to remember|sich erinnern|hatırlamak
+to hope|hoffen|ummak
+to enjoy|genießen|keyfini çıkarmak
+to feel|fühlen|hissetmek
+to become|werden|olmak, haline gelmek
+to happen|passieren|meydana gelmek
+to mean|bedeuten|anlamına gelmek
+to follow|folgen|takip etmek
+to choose|wählen|seçmek
+to decide|entscheiden|karar vermek
+to explain|erklären|açıklamak
+to allow|erlauben|izin vermek
+to invite|einladen|davet etmek
+to share|teilen|paylaşmak
+to laugh|lachen|gülmek
+to cry|weinen|ağlamak
+to swim|schwimmen|yüzmek
+can|können|-ebilmek
+must|müssen|zorunda olmak
+should|sollen|-meli, -malı
+may|dürfen|izinli olmak
+# İnsanlar ve aile
+man|der Mann|adam
+woman|die Frau|kadın
+child|das Kind|çocuk
+boy|der Junge|oğlan
+girl|das Mädchen|kız çocuğu
+baby|das Baby|bebek
+friend|der Freund|arkadaş
+family|die Familie|aile
+mother|die Mutter|anne
+father|der Vater|baba
+parents|die Eltern|ebeveynler
+brother|der Bruder|erkek kardeş
+sister|die Schwester|kız kardeş
+son|der Sohn|oğul
+daughter|die Tochter|kız evlat
+husband|der Ehemann|koca
+wife|die Ehefrau|eş (kadın)
+grandmother|die Großmutter|büyükanne
+grandfather|der Großvater|büyükbaba
+neighbor|der Nachbar|komşu
+teacher|der Lehrer|öğretmen
+student|der Schüler|öğrenci
+doctor|der Arzt|doktor
+person|die Person|kişi
+people|die Leute|insanlar
+name|der Name|isim
+guest|der Gast|misafir
+boss|der Chef|patron
+# Zaman
+time|die Zeit|zaman
+day|der Tag|gün
+night|die Nacht|gece
+morning|der Morgen|sabah
+afternoon|der Nachmittag|öğleden sonra
+evening|der Abend|akşam
+week|die Woche|hafta
+month|der Monat|ay
+year|das Jahr|yıl
+hour|die Stunde|saat
+minute|die Minute|dakika
+today|heute|bugün
+tomorrow|morgen|yarın
+yesterday|gestern|dün
+now|jetzt|şimdi
+always|immer|her zaman
+never|nie|asla
+sometimes|manchmal|bazen
+often|oft|sık sık
+soon|bald|yakında
+early|früh|erken
+late|spät|geç
+already|schon|zaten
+still|noch|hâlâ
+again|wieder|tekrar
+weekend|das Wochenende|hafta sonu
+holiday|der Urlaub|tatil
+birthday|der Geburtstag|doğum günü
+before|vorher|önce
+after|nachher|sonra
+Monday|der Montag|pazartesi
+Tuesday|der Dienstag|salı
+Wednesday|der Mittwoch|çarşamba
+Thursday|der Donnerstag|perşembe
+Friday|der Freitag|cuma
+Saturday|der Samstag|cumartesi
+Sunday|der Sonntag|pazar
+# Ev ve mekânlar
+house|das Haus|ev
+home|das Zuhause|yuva
+room|das Zimmer|oda
+kitchen|die Küche|mutfak
+bathroom|das Badezimmer|banyo
+bedroom|das Schlafzimmer|yatak odası
+door|die Tür|kapı
+window|das Fenster|pencere
+table|der Tisch|masa
+chair|der Stuhl|sandalye
+bed|das Bett|yatak
+wall|die Wand|duvar
+floor|der Boden|zemin
+garden|der Garten|bahçe
+street|die Straße|sokak
+city|die Stadt|şehir
+country|das Land|ülke
+world|die Welt|dünya
+school|die Schule|okul
+shop|der Laden|dükkan
+supermarket|der Supermarkt|market
+restaurant|das Restaurant|restoran
+hotel|das Hotel|otel
+hospital|das Krankenhaus|hastane
+bank|die Bank|banka
+office|das Büro|ofis
+station|der Bahnhof|istasyon
+airport|der Flughafen|havalimanı
+park|der Park|park
+beach|der Strand|plaj
+sea|das Meer|deniz
+mountain|der Berg|dağ
+forest|der Wald|orman
+river|der Fluss|nehir
+market|der Markt|pazar
+toilet|die Toilette|tuvalet
+apartment|die Wohnung|daire
+# Yiyecek ve içecek
+food|das Essen|yemek
+water|das Wasser|su
+bread|das Brot|ekmek
+milk|die Milch|süt
+coffee|der Kaffee|kahve
+tea|der Tee|çay
+juice|der Saft|meyve suyu
+beer|das Bier|bira
+wine|der Wein|şarap
+meat|das Fleisch|et
+chicken|das Hähnchen|tavuk
+fish|der Fisch|balık
+egg|das Ei|yumurta
+cheese|der Käse|peynir
+butter|die Butter|tereyağı
+rice|der Reis|pirinç
+soup|die Suppe|çorba
+salad|der Salat|salata
+fruit|das Obst|meyve
+apple|der Apfel|elma
+banana|die Banane|muz
+orange|die Orange|portakal
+vegetable|das Gemüse|sebze
+potato|die Kartoffel|patates
+tomato|die Tomate|domates
+onion|die Zwiebel|soğan
+sugar|der Zucker|şeker
+salt|das Salz|tuz
+breakfast|das Frühstück|kahvaltı
+lunch|das Mittagessen|öğle yemeği
+dinner|das Abendessen|akşam yemeği
+cake|der Kuchen|pasta, kek
+glass|das Glas|bardak
+cup|die Tasse|fincan
+plate|der Teller|tabak
+knife|das Messer|bıçak
+fork|die Gabel|çatal
+spoon|der Löffel|kaşık
+bottle|die Flasche|şişe
+# Vücut ve sağlık
+body|der Körper|vücut
+head|der Kopf|baş
+face|das Gesicht|yüz
+eye|das Auge|göz
+ear|das Ohr|kulak
+nose|die Nase|burun
+mouth|der Mund|ağız
+tooth|der Zahn|diş
+hand|die Hand|el
+arm|der Arm|kol
+leg|das Bein|bacak
+foot|der Fuß|ayak
+heart|das Herz|kalp
+hair|die Haare|saç
+back|der Rücken|sırt
+stomach|der Magen|mide
+health|die Gesundheit|sağlık
+pain|der Schmerz|ağrı
+illness|die Krankheit|hastalık
+medicine|das Medikament|ilaç
+# Doğa ve hava
+weather|das Wetter|hava durumu
+sun|die Sonne|güneş
+moon|der Mond|ay (gökyüzü)
+star|der Stern|yıldız
+sky|der Himmel|gökyüzü
+rain|der Regen|yağmur
+snow|der Schnee|kar
+wind|der Wind|rüzgâr
+cloud|die Wolke|bulut
+fire|das Feuer|ateş
+tree|der Baum|ağaç
+flower|die Blume|çiçek
+animal|das Tier|hayvan
+dog|der Hund|köpek
+cat|die Katze|kedi
+bird|der Vogel|kuş
+# Eşyalar, ulaşım ve iş
+car|das Auto|araba
+bus|der Bus|otobüs
+train|der Zug|tren
+plane|das Flugzeug|uçak
+bicycle|das Fahrrad|bisiklet
+ticket|die Fahrkarte|bilet
+road|der Weg|yol
+money|das Geld|para
+price|der Preis|fiyat
+job|der Beruf|meslek
+company|die Firma|şirket
+meeting|das Treffen|toplantı, buluşma
+phone|das Telefon|telefon
+computer|der Computer|bilgisayar
+internet|das Internet|internet
+message|die Nachricht|mesaj
+letter|der Brief|mektup
+book|das Buch|kitap
+newspaper|die Zeitung|gazete
+paper|das Papier|kâğıt
+pen|der Stift|kalem
+bag|die Tasche|çanta
+key|der Schlüssel|anahtar
+clothes|die Kleidung|giysi
+shirt|das Hemd|gömlek
+trousers|die Hose|pantolon
+dress|das Kleid|elbise
+shoe|der Schuh|ayakkabı
+picture|das Bild|resim
+music|die Musik|müzik
+film|der Film|film
+game|das Spiel|oyun
+gift|das Geschenk|hediye
+thing|das Ding|şey
+problem|das Problem|sorun
+question|die Frage|soru
+idea|die Idee|fikir
+word|das Wort|kelime
+language|die Sprache|dil
+number|die Zahl|sayı
+life|das Leben|hayat
+love|die Liebe|aşk
+luck|das Glück|şans, mutluluk
+reason|der Grund|neden, sebep
+example|das Beispiel|örnek
+news|die Nachrichten|haberler
+light|das Licht|ışık
+# Sıfatlar
+good|gut|iyi
+bad|schlecht|kötü
+big|groß|büyük
+small|klein|küçük
+long|lang|uzun
+short|kurz|kısa
+high|hoch|yüksek
+new|neu|yeni
+old|alt|eski, yaşlı
+young|jung|genç
+beautiful|schön|güzel
+ugly|hässlich|çirkin
+hot|heiß|sıcak
+cold|kalt|soğuk
+warm|warm|ılık
+fast|schnell|hızlı
+slow|langsam|yavaş
+easy|einfach|kolay
+difficult|schwierig|zor
+cheap|billig|ucuz
+expensive|teuer|pahalı
+happy|glücklich|mutlu
+sad|traurig|üzgün
+angry|wütend|kızgın
+tired|müde|yorgun
+hungry|hungrig|aç
+thirsty|durstig|susamış
+sick|krank|hasta
+healthy|gesund|sağlıklı
+ready|bereit|hazır
+free|frei|özgür, boş
+busy|beschäftigt|meşgul
+full|voll|dolu
+empty|leer|boş
+clean (adj.)|sauber|temiz
+dirty|schmutzig|kirli
+dark|dunkel|karanlık
+bright|hell|aydınlık
+loud|laut|gürültülü
+quiet|leise|sessiz
+strong|stark|güçlü
+weak|schwach|zayıf
+rich|reich|zengin
+poor|arm|fakir
+right (correct)|richtig|doğru
+wrong|falsch|yanlış
+true|wahr|gerçek
+important|wichtig|önemli
+possible|möglich|mümkün
+different|anders|farklı
+same|gleich|aynı
+other|andere|diğer
+next|nächste|sonraki
+last|letzte|son
+first|erste|ilk
+every|jeder|her
+many|viele|çok (sayılabilir)
+much|viel|çok (sayılamaz)
+few|wenige|az (sayılabilir)
+little|wenig|az (sayılamaz)
+all|alle|hepsi
+some|einige|bazı
+whole|ganz|bütün
+dry|trocken|kuru
+sweet|süß|tatlı
+nice|nett|hoş, kibar
+friendly|freundlich|arkadaş canlısı
+funny|lustig|komik
+interesting|interessant|ilginç
+boring|langweilig|sıkıcı
+sure|sicher|emin
+careful|vorsichtig|dikkatli
+alone|allein|yalnız
+together|zusammen|birlikte
+married|verheiratet|evli
+single|ledig|bekâr
+heavy|schwer|ağır
+light (not heavy)|leicht|hafif
+# Zarflar ve edatlar
+very|sehr|çok
+too|zu|fazla
+also|auch|de, da (ayrıca)
+only|nur|sadece
+maybe|vielleicht|belki
+really|wirklich|gerçekten
+almost|fast|neredeyse
+enough|genug|yeterli
+more|mehr|daha fazla
+everywhere|überall|her yerde
+in|in|içinde
+on|auf|üzerinde
+at|bei|-de, yanında
+under|unter|altında
+over|über|üstünde
+behind|hinter|arkasında
+between|zwischen|arasında
+next to|neben|yanında
+in front of|vor|önünde
+from|von|-den
+with|mit|ile
+without|ohne|-siz
+for|für|için
+about (approximately)|ungefähr|yaklaşık
+up|hoch|yukarı
+down|runter|aşağı
+inside|drinnen|içeride
+outside|draußen|dışarıda
+left|links|sol
+right (direction)|rechts|sağ
+straight ahead|geradeaus|düz ileri
+near|nah|yakın
+far|weit|uzak
+so|also|bu yüzden
+then|dann|sonra, o zaman
+than|als|-den daha
+until|bis|-e kadar
+since|seit|-den beri
+through|durch|içinden
+# Sayılar ve renkler
+one|eins|bir
+two|zwei|iki
+three|drei|üç
+four|vier|dört
+five|fünf|beş
+six|sechs|altı
+seven|sieben|yedi
+eight|acht|sekiz
+nine|neun|dokuz
+ten|zehn|on
+twenty|zwanzig|yirmi
+hundred|hundert|yüz
+thousand|tausend|bin
+red|rot|kırmızı
+blue|blau|mavi
+green|grün|yeşil
+yellow|gelb|sarı
+black|schwarz|siyah
+white|weiß|beyaz
+brown|braun|kahverengi
